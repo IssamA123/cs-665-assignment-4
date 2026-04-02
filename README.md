@@ -1,31 +1,61 @@
 
 | CS-665       | Software Design & Patterns |
 |--------------|----------------------------|
-| Name         | FIRST_NAME LAST_NAME       |
-| Date         | MM/DD/YYYY                 |
-| Course       | Fall / Spring / Summer     |
-| Assignment # |                            |
+| Name         | Issam Alaga                |
+| Date         | 04/02/26                   |
+| Course       | Spring                     |
+| Assignment # | 4                          |
 
 # Assignment Overview
-Please add a paragraph or two overviewing the objectives of the assignment.
+The objective of this assignment is to design and implement a software system that integrates two incompatible customer
+data systems using the Adapter design pattern. One system is a legacy system that retrieves customer data via a USB
+connection to external disks, while the other is a modern system that accesses customer data through
+a secure HTTPS connection and a REST API. The goal is to bridge these two systems so that the new system's interface
+can work with the old system's API without modifying either system.
 
 # GitHub Repository Link:
-https://github.com/{YOUR_USERNAME}/cs-665-assignment-{ASSIGNMENT_NUMBER}
+https://github.com/IssamA123/cs-665-assignment-4
 
 # Implementation Description 
 
-
 For each assignment, please answer the following:
 
-- Explain the level of flexibility in your implementation, including how new object types can
-be easily added or removed in the future.
-- Discuss the simplicity and understandability of your implementation, ensuring that it is
-easy for others to read and maintain.
-- Describe how you have avoided duplicated code and why it is important.
-- If applicable, mention any design patterns you have used and explain why they were
-chosen.
+**- Explain the level of flexibility in your implementation, including how new object types can
+be easily added or removed in the future.**
 
+    - The implementation is flexible due to its use of interfaces. New customer data systems can be added in the future
+    by simply creating a new class that implements either the CustomerDataViaUsb or CustomerDataViaHttps interace,
+    without modifying any existing code. New adapters can also be created to bridge any future incompatible systems by
+    following the same Object Adapter pattern used in this implementation.
 
+**- Discuss the simplicity and understandability of your implementation, ensuring that it is
+easy for others to read and maintain.**
+    
+    - The implementation is kept simple and straightforward by separating each responsibility into its own clearly named
+    class. The two interfaces define the contracts for each system, the UsbCustomerDataImpl class handles the legacy
+    system logic, and the CustomerDataAdapter class handles the bridging between the two systems. Each class and method
+    is documented with Javadoc comments (following the class template) to make it easy for others to read and maintain
+    each component. The use of the Object Adapter pattern also makes the code easier to maintain, as changes to one
+    system do not affect the other.
+
+**- Describe how you have avoided duplicated code and why it is important.**
+
+    - Duplicated code is avoided by defining the shared behavior in interfaces rather than repeating it across multiple
+    classes. Both interfaces define a printCustomer method, but each implementation handles it in its own way without 
+    duplicating logic. The CustomerDataAdapter delegates directly to the legacy USB system rather than re-implementing 
+    the same logic, ensuring that there is a single source for each behavior. Avoiding duplicate code is important
+    because it makes the code easier to maintain, reduces the risk of bugs, and ensures that changles only need to be
+    made in one place.
+
+**- If applicable, mention any design patterns you have used and explain why they were
+chosen.**
+
+    - The implementation uses the Object Adapter design pattern. This pattern was chosen because the legacy USB system
+    and the new HTTPS system have incompatible interfaces that need to work together without modifying either system.
+    The Object Adapter pattern uses composition, where the CustomerDataAdapter class wraps the legacy UsbCustomerDataImpl
+    and implements the new CustomerDataViaHttps interface, delegating calls to the legacy system internally. This pattern 
+    was chosen over the Class Adapter design pattern because it provides a cleaner separation of concerns for this implementation,
+    and does not rely on inheritance which could lead to tight coupling between classes.
 # Maven Commands
 
 We'll use Apache Maven to compile and run this project. You'll need to install Apache Maven (https://maven.apache.org/) on your system. 
